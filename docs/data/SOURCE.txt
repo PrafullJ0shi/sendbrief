@@ -1,0 +1,17 @@
+docs/data/rates.json is a mid-market FX snapshot pulled from
+https://open.er-api.com/v6/latest/USD on 1 December 2026.
+
+The provider's last update on that file is 1 December 2026, 00:02:31 UTC
+(5:32 AM IST, Asia/Calcutta).
+
+These are not Textile FX on-chain quotes and not fills you can settle. They
+are public mid-market rates used so the brief math can be re-run offline.
+cNGN is priced from NGN, IDRX from IDR, wARS from ARS, wBRL from BRL,
+wMXN from MXN and wCOP from COP, one-for-one, with no spread.
+
+To refresh the snapshot:
+
+  node src/cli.js refresh-rates
+
+That overwrites the file with a new pull from the same endpoint and prints
+the new timestamp. Do not invent rates.

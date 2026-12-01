@@ -1,0 +1,16 @@
+{
+  "source": "https://open.er-api.com/v6/latest/USD",
+  "provider": "https://www.exchangerate-api.com",
+  "time_last_update_utc": "Tue, 01 Dec 2026 00:02:31 +0000",
+  "time_last_update_unix": 1796083351,
+  "base": "USD",
+  "notice": "Mid-market FX from the open ExchangeRate-API endpoint, not a Textile FX on-chain quote and not a fill you can settle.",
+  "rates": {
+    "NGN": 1370.891532,
+    "IDR": 18373.161126,
+    "ARS": 1608.4695,
+    "BRL": 5.55799,
+    "MXN": 19.691669,
+    "COP": 3490.52627
+  }
+}
