@@ -16,3 +16,5 @@ Measured on 1 December 2026 against the bundled snapshot
 
 These figures are mid-market FX, not Textile FX fills, and not Celo mainnet
 payments. A live x402 settlement was not broadcast from this repository.
+
+- Loops House enrollment is complete. The attribution tag is `celo_22e00bf7221f` (also in `docs/data/attribution.txt`). Official judging is still Celo mainnet only; this tag must be applied to any later mainnet transaction that should be counted. Do not spend personal funds.
