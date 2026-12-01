@@ -1,0 +1,26 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "sendbrief",
+  "description": "Writes a mid-market payout brief for a USD-to-local-stablecoin send on Celo (cNGN, IDRX, wARS, wBRL, wMXN, wCOP). The brief is not a Textile FX fill. A live seller charges $0.01 USDC per brief over x402.",
+  "image": "https://prafullj0shi.github.io/sendbrief/assets/banner-light.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://prafullj0shi.github.io/sendbrief/"
+    },
+    {
+      "name": "brief",
+      "endpoint": "http://localhost:3000/brief",
+      "description": "GET /brief?usd=250&to=cNGN. x402 exact USDC $0.01. The published default is a mock seller; a live seller needs X402_API_KEY."
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 0,
+      "agentRegistry": "eip155:11142220:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+    }
+  ],
+  "supportedTrust": ["reputation"]
+}

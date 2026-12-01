@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sendbrief — a payout brief for a Celo corridor send</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>sendbrief</h1>
+    <p class="muted">A dated payout brief for sending a USD amount into a local Celo stablecoin. The figure is mid-market FX, not a Textile FX fill. This page does not send a payment.</p>
+
+    <div class="row">
+      <label>Send amount (USD)<input id="usd" type="text" value="250" inputmode="decimal"></label>
+      <label>Destination
+        <select id="to">
+          <option value="cNGN" selected>cNGN (Nigerian naira)</option>
+          <option value="IDRX">IDRX (Indonesian rupiah)</option>
+          <option value="wARS">wARS (Argentine peso)</option>
+          <option value="wBRL">wBRL (Brazilian real)</option>
+          <option value="wMXN">wMXN (Mexican peso)</option>
+          <option value="wCOP">wCOP (Colombian peso)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="run" type="button">Write the brief</button>
+    </div>
+    <p id="error"></p>
+
+    <section class="slip" id="slip" hidden>
+      <h2>Payout brief</h2>
+      <dl>
+        <dt>Send</dt><dd id="send"></dd>
+        <dt>Into</dt><dd id="into"></dd>
+        <dt>Rate</dt><dd id="rate"></dd>
+        <dt>Payout</dt><dd id="local"></dd>
+        <dt>As of</dt><dd id="asof"></dd>
+      </dl>
+      <p class="note" id="notice"></p>
+    </section>
+
+    <h2>Paying for a brief</h2>
+    <p>A live seller charges $0.01 USDC per brief over x402 (HTTP 402, then a signed payment). The default seller in this repository is a local mock: it does not settle on Celo. Official judging for Agents Open for Business counts Celo mainnet only. This demo, and the mock seller, stay on a test path so no personal funds are spent.</p>
+    <pre>curl -i "http://localhost:3000/brief?usd=250&amp;to=cNGN"
+# HTTP 402, payment-required header
+
+curl -i -H "PAYMENT-SIGNATURE: mock:ok" "http://localhost:3000/brief?usd=250&amp;to=cNGN"
+# HTTP 200 and the brief; no on-chain settlement</pre>
+
+    <footer>
+      <a href="https://github.com/PrafullJ0shi/sendbrief">Source</a>
+      · <a href="METHOD.md">Method</a>
+      · <a href="RESULTS.md">Results</a>
+      · <a href="agent.json">ERC-8004 card</a>
+      · MIT licence
+    </footer>
+  </main>
+  <script src="quote.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
