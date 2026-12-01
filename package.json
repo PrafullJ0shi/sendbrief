@@ -1,0 +1,11 @@
+{
+  "name": "sendbrief",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "seller": "node src/seller.js",
+    "test": "node --test tests/*.test.js",
+    "brief": "node src/cli.js brief"
+  }
+}

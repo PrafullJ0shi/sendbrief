@@ -1,0 +1,46 @@
+{
+  "accent": "#154360",
+  "display": "Gabarito",
+  "text": "Atkinson Hyperlegible",
+  "mono": "IBM Plex Mono",
+  "foot": "sendbrief  \u00b7  Celo  \u00b7  Agents Open for Business",
+  "slides": [
+    {
+      "title": "sendbrief",
+      "body": "A dated payout brief for sending a USD amount into a local Celo stablecoin. The figure is mid-market FX, not a Textile FX fill you can settle.",
+      "seconds": 7
+    },
+    {
+      "title": "The job",
+      "body": "A workshop that needs to pay a supplier in naira, rupiah or another local stablecoin first wants a clear number. sendbrief is that slip. It does not pretend to have executed the swap.",
+      "seconds": 7
+    },
+    {
+      "title": "A $250 send into cNGN",
+      "body": "The bundled snapshot is mid-market FX from 1 December 2026, 00:02:31 UTC (5:32 AM IST). These are not Textile fills.",
+      "cmd": "node src/cli.js brief 250 cNGN",
+      "output": "send     250.00 USD\ninto     cNGN (Nigerian naira)\nrate     1 USD = 1370.891532 NGN\npayout   342,722.88 cNGN\nas of    Tue, 01 Dec 2026 00:02:31 +0000",
+      "seconds": 8,
+      "mono_size": 24
+    },
+    {
+      "title": "Tests",
+      "body": "Eight tests cover the conversion, rounding, and a mock x402 seller that returns HTTP 402 without a payment and the brief with a mock payment header.",
+      "cmd": "npm test",
+      "output": "8 passed, 0 failed",
+      "seconds": 6
+    },
+    {
+      "title": "The demo page",
+      "body": "Enter a USD amount and a destination. The page writes the brief in the browser. It does not send a payment.",
+      "image": "/workspace/hackathons/sendbrief/docs/assets/demo.png",
+      "seconds": 8,
+      "max_h": 620
+    },
+    {
+      "title": "What is still off-chain",
+      "body": "Official judging counts Celo mainnet only. This repository ships a mock x402 loop and an ERC-8004 card, and is wired for Celo Sepolia first. A mainnet payment would use real funds. Do not spend personal funds. Use official free faucet credits only, or leave the entry on the test path.",
+      "seconds": 8
+    }
+  ]
+}
